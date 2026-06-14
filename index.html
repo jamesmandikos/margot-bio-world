@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Margot's Bio World 🌸</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#FF6EB4;--pink2:#FF9DD2;--pink3:#FFD6EC;--pink4:#FFF0F8;
+  --hot:#E91E8C;--purple:#C855F0;--lavender:#E8C5FF;
+  --mint:#3DD68C;--mintl:#C8F7DF;--red:#FF4D6D;--redl:#FFD6DC;
+  --yellow:#FFD600;--yellowl:#FFF8C0;--orange:#FF9000;
+  --blue:#4488FF;--bluel:#D6E8FF;--text:#3D1A4E;--muted:#A06080;
+  --coin:#FFD600;
+}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#FFE0F5 0%,#F5E0FF 50%,#FFE0F0 100%);min-height:100vh;color:var(--text);overflow-x:hidden}
+.deco{position:fixed;pointer-events:none;z-index:0;opacity:.13;animation:float 6s ease-in-out infinite}
+.deco:nth-child(1){top:4%;left:2%;font-size:2.4rem;animation-delay:0s}
+.deco:nth-child(2){top:14%;right:3%;font-size:1.8rem;animation-delay:1s}
+.deco:nth-child(3){top:38%;left:1%;font-size:2rem;animation-delay:2s}
+.deco:nth-child(4){top:58%;right:2%;font-size:1.6rem;animation-delay:.5s}
+.deco:nth-child(5){top:78%;left:4%;font-size:2.1rem;animation-delay:3s}
+.deco:nth-child(6){top:88%;right:4%;font-size:1.5rem;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+
+/* HEADER */
+header{position:relative;z-index:1;background:linear-gradient(135deg,var(--hot) 0%,var(--purple) 100%);color:#fff;text-align:center;padding:22px 16px 42px;clip-path:ellipse(100% 88% at 50% 0%)}
+header h1{font-family:'Fredoka One',cursive;font-size:2.4rem;text-shadow:0 3px 12px rgba(0,0,0,.2);margin-bottom:2px}
+.coin-bar{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border-radius:50px;padding:6px 18px;font-family:'Fredoka One',cursive;font-size:1.1rem;margin-top:6px}
+
+/* TABS */
+.tabs{display:flex;justify-content:center;gap:8px;padding:0 10px;margin-top:-20px;position:relative;z-index:2;flex-wrap:wrap}
+.tab{background:#fff;color:var(--muted);border:2.5px solid var(--pink3);border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:.88rem;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(255,110,180,.13);white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 100%);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(233,30,140,.35);transform:translateY(-3px)}
+.tab:not(.active):not(.locked-tab):hover{border-color:var(--pink);color:var(--hot);transform:translateY(-2px)}
+.tab.locked-tab{opacity:.4;cursor:not-allowed}
+.tab .lock-icon{font-size:.75rem}
+
+/* SECTION */
+.section{display:none;padding:20px 12px 60px;max-width:760px;margin:0 auto;position:relative;z-index:1}
+.section.active{display:block}
+
+/* BANNER */
+.streak-banner{text-align:center;padding:9px 16px;font-family:'Fredoka One',cursive;font-size:.95rem;color:var(--hot);background:rgba(255,110,180,.12);display:none;position:relative;z-index:3}
+.streak-banner.show{display:block}
+
+/* FLASHCARDS */
+.topic-filter{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:18px}
+.filter-btn{background:#fff;border:2px solid var(--pink3);border-radius:50px;padding:5px 13px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.74rem;cursor:pointer;color:var(--muted);transition:all .15s}
+.filter-btn.active{background:var(--hot);color:#fff;border-color:var(--hot)}
+.filter-btn:hover:not(.active){border-color:var(--pink);color:var(--hot)}
+.fc-meta{text-align:center;margin-bottom:12px}
+.fc-progress{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--hot);margin-bottom:4px}
+.fc-topic-badge{display:inline-block;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;padding:4px 13px;border-radius:50px}
+.card-scene{perspective:1200px;width:100%;max-width:640px;margin:0 auto;height:260px;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.card-inner.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center}
+.card-front{background:#fff;border:3px solid var(--pink3);box-shadow:0 8px 28px rgba(255,110,180,.16)}
+.card-back{background:linear-gradient(135deg,var(--hot),var(--purple));color:#fff;transform:rotateY(180deg);box-shadow:0 8px 28px rgba(200,85,240,.28)}
+.q-label,.a-label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:11px;opacity:.6}
+.card-front .q-label{color:var(--muted)}
+.q-text{font-family:'Fredoka One',cursive;font-size:1.25rem;color:var(--text);line-height:1.4}
+.a-text{font-size:.97rem;line-height:1.6;font-weight:700}
+.card-hint{text-align:center;color:var(--muted);font-size:.8rem;margin-top:9px;font-style:italic}
+.fc-rating{display:none;justify-content:center;gap:9px;margin-top:13px;flex-wrap:wrap}
+.fc-rating.show{display:flex}
+.fc-controls{display:flex;justify-content:center;gap:11px;margin-top:14px;align-items:center}
+.fc-score-bar{display:flex;gap:5px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.score-dot{width:12px;height:12px;border-radius:50%;background:#E8D0E8;transition:all .3s}
+.score-dot.got-it{background:var(--mint)}
+.score-dot.almost{background:var(--yellow)}
+.score-dot.missed{background:var(--red)}
+
+/* BUTTONS */
+.btn{font-family:'Nunito',sans-serif;font-weight:800;border:none;border-radius:50px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.13)}
+.btn:active{transform:translateY(-1px)}
+.btn-nav{background:#fff;color:var(--hot);border:2.5px solid var(--pink3);padding:8px 20px;font-size:.9rem}
+.btn-nav:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-got{background:var(--mint);color:#fff;padding:8px 16px;font-size:.86rem}
+.btn-almost{background:var(--yellow);color:#5A4000;padding:8px 16px;font-size:.86rem}
+.btn-miss{background:var(--red);color:#fff;padding:8px 16px;font-size:.86rem}
+.btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;padding:11px 28px;font-size:.97rem;box-shadow:0 6px 18px rgba(233,30,140,.28)}
+.btn-mint{background:linear-gradient(135deg,#3DD68C,#1BB87A);color:#fff;padding:11px 24px;font-size:.97rem}
+.btn-game{background:linear-gradient(135deg,var(--yellow),var(--orange));color:#5A3000;padding:11px 24px;font-size:.97rem;font-family:'Fredoka One',cursive}
+.btn-shop{background:linear-gradient(135deg,#FF9DD2,var(--purple));color:#fff;padding:11px 24px;font-size:.97rem;font-family:'Fredoka One',cursive}
+
+/* QUIZ */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;flex-wrap:wrap;gap:6px}
+.q-progress-label{font-family:'Fredoka One',cursive;font-size:.92rem;color:var(--hot)}
+.q-score-live{font-family:'Fredoka One',cursive;font-size:.92rem;color:var(--purple)}
+.progress-wrap{background:var(--pink3);border-radius:100px;height:9px;margin-bottom:18px;overflow:hidden}
+.progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .4s}
+.quiz-card{background:#fff;border-radius:22px;box-shadow:0 8px 28px rgba(255,110,180,.16);padding:26px;margin-bottom:14px;border:2px solid var(--pink3)}
+.quiz-topic{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--pink);margin-bottom:7px}
+.quiz-q{font-family:'Fredoka One',cursive;font-size:1.15rem;color:var(--text);line-height:1.5;margin-bottom:18px}
+.options{display:grid;gap:8px}
+.option{background:var(--pink4);border:2.5px solid var(--pink3);border-radius:13px;padding:12px 15px;cursor:pointer;font-weight:700;font-size:.91rem;color:var(--text);text-align:left;transition:all .15s;display:flex;align-items:center;gap:10px}
+.option:hover:not(.locked){border-color:var(--pink);background:var(--pink3);transform:translateX(4px)}
+.opt-letter{background:#fff;color:var(--pink);font-family:'Fredoka One',cursive;font-size:.88rem;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--pink3)}
+.option.correct{background:var(--mintl);border-color:var(--mint);color:#0A5C35}
+.option.correct .opt-letter{background:var(--mint);color:#fff;border-color:var(--mint)}
+.option.wrong{background:var(--redl);border-color:var(--red);color:#7A0A20}
+.option.wrong .opt-letter{background:var(--red);color:#fff;border-color:var(--red)}
+.option.locked{cursor:default}
+.feedback-box{display:none;border-radius:13px;padding:13px 16px;font-size:.9rem;line-height:1.6;font-weight:700;margin-top:13px}
+.feedback-box.show{display:block;animation:popIn .3s}
+.feedback-box.correct-fb{background:var(--mintl);color:#0A5C35;border-left:5px solid var(--mint)}
+.feedback-box.wrong-fb{background:var(--yellowl);color:#5A4000;border-left:5px solid var(--yellow)}
+@keyframes popIn{0%{opacity:0;transform:scale(.95) translateY(5px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.quiz-next-wrap{display:flex;justify-content:flex-end}
+
+/* UNLOCK CARDS */
+.unlock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.unlock-card{background:#fff;border-radius:18px;padding:18px;text-align:center;border:2.5px solid var(--pink3);box-shadow:0 4px 16px rgba(255,110,180,.12);position:relative;overflow:hidden}
+.unlock-card.locked{opacity:.55}
+.unlock-card.unlocked{border-color:var(--mint)}
+.unlock-card h3{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:4px;color:var(--text)}
+.unlock-card p{font-size:.75rem;color:var(--muted);margin-bottom:10px;font-weight:600}
+.unlock-emoji{font-size:2.4rem;margin-bottom:6px}
+.unlock-req{display:inline-block;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:50px;margin-bottom:8px}
+.unlock-req.done{background:var(--mintl);color:#0A5C35}
+.unlock-req.todo{background:var(--pink3);color:var(--hot)}
+
+/* GAMES CANVAS */
+.game-wrap{background:#fff;border-radius:22px;box-shadow:0 8px 28px rgba(255,110,180,.16);border:2.5px solid var(--pink3);overflow:hidden;margin-bottom:14px}
+.game-hdr{background:linear-gradient(135deg,var(--hot),var(--purple));color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.game-hdr h2{font-family:'Fredoka One',cursive;font-size:1.2rem}
+.game-stats{display:flex;gap:12px;flex-wrap:wrap}
+.gstat{text-align:center}
+.gstat-val{font-family:'Fredoka One',cursive;font-size:1.2rem}
+.gstat-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;opacity:.8}
+canvas{display:block;width:100%;background:#FFF0FB;cursor:crosshair}
+.game-q-box{padding:14px 18px;border-top:2px solid var(--pink3);text-align:center}
+.game-q-text{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--text);margin-bottom:10px}
+.game-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px}
+.game-opt{background:var(--pink4);border:2.5px solid var(--pink3);border-radius:13px;padding:10px 13px;cursor:pointer;font-weight:700;font-size:.86rem;color:var(--text);transition:all .15s;text-align:center;font-family:'Nunito',sans-serif}
+.game-opt:hover:not(.locked){border-color:var(--hot);background:var(--pink3);transform:scale(1.03)}
+.game-opt.correct{background:var(--mintl);border-color:var(--mint);color:#0A5C35}
+.game-opt.wrong{background:var(--redl);border-color:var(--red);color:#7A0A20}
+.game-opt.locked{cursor:default}
+
+/* BLITZ GAME */
+.blitz-q{font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--text);text-align:center;padding:20px 18px 10px;line-height:1.4}
+.blitz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 16px 16px}
+.blitz-opt{background:var(--pink4);border:2.5px solid var(--pink3);border-radius:13px;padding:13px;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--text);transition:all .12s;text-align:center}
+.blitz-opt:hover:not(.locked){background:var(--pink3);border-color:var(--pink);transform:scale(1.03)}
+.blitz-opt.correct{background:var(--mintl);border-color:var(--mint);color:#0A5C35}
+.blitz-opt.wrong{background:var(--redl);border-color:var(--red)}
+.blitz-opt.locked{cursor:default}
+.blitz-timer-bar{height:8px;background:var(--pink3);margin:0 16px 4px;border-radius:100px;overflow:hidden}
+.blitz-timer-fill{height:100%;border-radius:100px;transition:width .1s linear}
+
+/* GAME OVER */
+.game-over-box{padding:32px;text-align:center}
+.game-over-box h2{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--hot);margin-bottom:8px}
+.game-over-box p{color:var(--muted);font-weight:600;margin-bottom:20px}
+
+/* RESULTS */
+.results-card{background:#fff;border-radius:26px;box-shadow:0 12px 44px rgba(255,110,180,.18);padding:36px 24px;text-align:center;border:2px solid var(--pink3)}
+.score-circle{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid currentColor}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.6rem}
+.score-den{font-size:.9rem;font-weight:700;opacity:.7}
+.results-card h2{font-family:'Fredoka One',cursive;font-size:1.7rem;color:var(--hot);margin-bottom:7px}
+.results-card>p{color:var(--muted);margin-bottom:22px;font-weight:600}
+.result-item{display:flex;align-items:flex-start;gap:9px;padding:10px 0;border-bottom:1px solid var(--pink3);font-size:.87rem;text-align:left}
+.result-item:last-child{border-bottom:none}
+.ri-q{font-weight:700;color:var(--text)}
+.ri-a{color:var(--muted);font-size:.78rem;margin-top:2px}
+
+/* AVATAR SHOP */
+.shop-layout{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
+@media(max-width:600px){.shop-layout{grid-template-columns:1fr}}
+.avatar-preview{background:#fff;border-radius:22px;padding:18px;text-align:center;border:2.5px solid var(--pink3);box-shadow:0 6px 20px rgba(255,110,180,.15);position:sticky;top:10px}
+.avatar-preview h3{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--hot);margin-bottom:10px}
+.avatar-canvas-wrap{width:140px;height:180px;margin:0 auto 10px;position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--pink3)}
+.avatar-coin-display{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--hot)}
+.shop-panel{display:flex;flex-direction:column;gap:14px}
+.shop-cat{background:#fff;border-radius:18px;padding:16px;border:2px solid var(--pink3);box-shadow:0 4px 14px rgba(255,110,180,.1)}
+.shop-cat h3{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--purple);margin-bottom:12px}
+.shop-items{display:flex;flex-wrap:wrap;gap:8px}
+.shop-item{background:var(--pink4);border:2.5px solid var(--pink3);border-radius:12px;padding:8px 10px;cursor:pointer;text-align:center;transition:all .15s;min-width:70px}
+.shop-item:hover:not(.owned):not(.active-item){border-color:var(--pink);background:var(--pink3)}
+.shop-item.active-item{border-color:var(--hot);background:var(--pink3)}
+.shop-item.owned{border-color:var(--mint)}
+.shop-item .si-emoji{font-size:1.5rem;display:block;margin-bottom:2px}
+.shop-item .si-name{font-size:.65rem;font-weight:700;color:var(--text);display:block}
+.shop-item .si-price{font-size:.65rem;font-weight:800;color:var(--coin);display:block}
+.shop-item .si-price.free{color:var(--mint)}
+.shop-item .si-price.equipped{color:var(--hot)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(61,26,78,.6);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-box{background:#fff;border-radius:26px;padding:36px 28px;text-align:center;max-width:400px;width:90%;box-shadow:0 20px 56px rgba(233,30,140,.3);animation:popIn .4s}
+.modal-box h2{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--hot);margin-bottom:8px}
+.modal-box p{color:var(--muted);font-weight:600;margin-bottom:22px;line-height:1.6}
+.modal-emoji{font-size:3.6rem;margin-bottom:10px;display:block;animation:wiggle 1s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+/* FX */
+.confetti-piece{position:fixed;pointer-events:none;z-index:9999;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.starburst{position:fixed;pointer-events:none;z-index:9998;animation:starBurst .7s ease forwards}
+@keyframes starBurst{0%{transform:scale(0) rotate(-20deg);opacity:1}60%{transform:scale(1.5) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
+.coin-pop{position:fixed;pointer-events:none;z-index:9997;font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--coin);text-shadow:0 2px 6px rgba(0,0,0,.2);animation:coinFloat .9s ease forwards}
+@keyframes coinFloat{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.3)}}
+@keyframes bounceIn{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.bounce{animation:bounceIn .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .4s}
+</style>
+</head>
+<body>
+<div class="deco">🌸</div><div class="deco">🦋</div><div class="deco">⭐</div>
+<div class="deco">🌺</div><div class="deco">✨</div><div class="deco">🌷</div>
+
+<header>
+  <h1>🌸 Margot's Bio World 🌸</h1>
+  <div class="coin-bar">🪙 <span id="coin-display">0</span> coins</div>
+</header>
+
+<div class="streak-banner" id="streak-banner"></div>
+
+<div class="tabs">
+  <button class="tab active" id="tab-fc"    onclick="showTab('flashcards',this)">📇 Cards</button>
+  <button class="tab"        id="tab-quiz"  onclick="showTab('quiz',this)">✏️ Quiz</button>
+  <button class="tab"        id="tab-games" onclick="showTab('games',this)">🎮 Games</button>
+  <button class="tab"        id="tab-shop"  onclick="showTab('shop',this)">💅 Avatar</button>
+</div>
+
+<!-- ═══ FLASHCARDS ═══ -->
+<div id="flashcards" class="section active">
+  <div class="topic-filter" id="fc-filter"></div>
+  <div class="fc-meta">
+    <div class="fc-progress" id="fc-progress"></div>
+    <span class="fc-topic-badge" id="fc-badge"></span>
+  </div>
+  <div class="card-scene" onclick="flipCard()">
+    <div class="card-inner" id="card-inner">
+      <div class="card-face card-front">
+        <div class="q-label">Question ✨</div>
+        <div class="q-text" id="fc-question"></div>
+      </div>
+      <div class="card-face card-back">
+        <div class="a-label">Answer 💡</div>
+        <div class="a-text" id="fc-answer"></div>
+      </div>
+    </div>
+  </div>
+  <p class="card-hint">👆 Tap to flip!</p>
+  <div class="fc-rating" id="fc-rating">
+    <button class="btn btn-got" onclick="rateCard('got-it')">✅ Got it!</button>
+    <button class="btn btn-almost" onclick="rateCard('almost')">🤔 Almost!</button>
+    <button class="btn btn-miss" onclick="rateCard('missed')">❌ Missed</button>
+  </div>
+  <div class="fc-controls">
+    <button class="btn btn-nav" id="fc-prev" onclick="fcNav(-1)">← Prev</button>
+    <button class="btn btn-nav" id="fc-next" onclick="fcNav(1)">Next →</button>
+  </div>
+  <div class="fc-score-bar" id="fc-dots"></div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div id="quiz" class="section">
+  <div id="quiz-body">
+    <div class="quiz-top">
+      <span class="q-progress-label" id="q-progress">Q 1/27</span>
+      <span class="q-score-live" id="q-score-live">⭐0 🔥0 🪙0</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="q-bar" style="width:0%"></div></div>
+    <div class="quiz-card" id="quiz-card-el">
+      <div class="quiz-topic" id="q-topic"></div>
+      <div class="quiz-q" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+      <div class="feedback-box" id="q-feedback"></div>
+    </div>
+    <div class="quiz-next-wrap">
+      <button class="btn btn-primary" id="q-next" onclick="nextQuestion()" style="display:none">Next →</button>
+    </div>
+  </div>
+  <div id="quiz-results" style="display:none">
+    <div class="results-card">
+      <div class="score-circle" id="r-circle"><span class="score-num" id="r-num"></span><span class="score-den" id="r-den"></span></div>
+      <h2 id="r-title"></h2><p id="r-sub"></p>
+      <div style="text-align:left;margin-bottom:20px" id="r-breakdown"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="restartQuiz()">🔄 Again</button>
+        <button class="btn btn-game" onclick="showTab('games',document.getElementById('tab-games'))">🎮 Games</button>
+        <button class="btn btn-shop" onclick="showTab('shop',document.getElementById('tab-shop'))">💅 Shop</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GAMES HUB ═══ -->
+<div id="games" class="section">
+  <div style="text-align:center;margin-bottom:18px">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--hot);margin-bottom:4px">🎮 Game Arcade 🎮</div>
+    <p style="color:var(--muted);font-weight:600;font-size:.88rem">Answer questions to unlock more games!</p>
+  </div>
+  <div class="unlock-grid" id="unlock-grid"></div>
+
+  <!-- CREATURE CATCHER -->
+  <div id="game-creature" style="display:none">
+    <div class="game-wrap">
+      <div class="game-hdr">
+        <h2>🎮 Creature Catcher</h2>
+        <div class="game-stats">
+          <div class="gstat"><div class="gstat-val" id="cc-score">0</div><div class="gstat-label">Score</div></div>
+          <div class="gstat"><div class="gstat-val" id="cc-streak">0🔥</div><div class="gstat-label">Streak</div></div>
+          <div class="gstat"><div class="gstat-val" id="cc-lives">❤️❤️❤️</div><div class="gstat-label">Lives</div></div>
+          <div class="gstat"><div class="gstat-val" id="cc-level">1</div><div class="gstat-label">Level</div></div>
+        </div>
+      </div>
+      <canvas id="cc-canvas" width="720" height="200"></canvas>
+      <div class="game-q-box">
+        <div class="game-q-text" id="cc-q">Get ready...</div>
+      </div>
+      <div class="game-opts" id="cc-opts"></div>
+      <div class="game-over-box" id="cc-over" style="display:none">
+        <div style="font-size:3.5rem;margin-bottom:8px" id="cc-over-emoji">😢</div>
+        <h2 id="cc-over-title">Game Over!</h2>
+        <p id="cc-over-msg"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-game" onclick="startCreatureCatcher()">🔄 Play Again</button>
+          <button class="btn btn-shop" onclick="showTab('shop',document.getElementById('tab-shop'))">💅 Spend Coins</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CELL BUILDER -->
+  <div id="game-cell" style="display:none">
+    <div class="game-wrap">
+      <div class="game-hdr">
+        <h2>🔬 Cell Builder</h2>
+        <div class="game-stats">
+          <div class="gstat"><div class="gstat-val" id="cb-score">0</div><div class="gstat-label">Score</div></div>
+          <div class="gstat"><div class="gstat-val" id="cb-lives">❤️❤️❤️</div><div class="gstat-label">Lives</div></div>
+          <div class="gstat"><div class="gstat-val" id="cb-round">1</div><div class="gstat-label">Round</div></div>
+        </div>
+      </div>
+      <canvas id="cb-canvas" width="720" height="260"></canvas>
+      <div class="game-q-box">
+        <div class="game-q-text" id="cb-q">Tap the correct organelle!</div>
+      </div>
+      <div class="game-over-box" id="cb-over" style="display:none">
+        <div style="font-size:3.5rem;margin-bottom:8px" id="cb-over-emoji">😢</div>
+        <h2 id="cb-over-title">Round Over!</h2>
+        <p id="cb-over-msg"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-game" onclick="startCellBuilder()">🔄 Play Again</button>
+          <button class="btn btn-shop" onclick="showTab('shop',document.getElementById('tab-shop'))">💅 Spend Coins</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KINGDOM BLITZ -->
+  <div id="game-blitz" style="display:none">
+    <div class="game-wrap">
+      <div class="game-hdr">
+        <h2>⚡ Kingdom Blitz</h2>
+        <div class="game-stats">
+          <div class="gstat"><div class="gstat-val" id="bl-score">0</div><div class="gstat-label">Score</div></div>
+          <div class="gstat"><div class="gstat-val" id="bl-q-num">1/15</div><div class="gstat-label">Q</div></div>
+          <div class="gstat"><div class="gstat-val" id="bl-streak">0🔥</div><div class="gstat-label">Streak</div></div>
+        </div>
+      </div>
+      <div style="padding:8px 16px 0">
+        <div class="blitz-timer-bar"><div class="blitz-timer-fill" id="bl-timer-fill" style="width:100%;background:var(--mint)"></div></div>
+        <div style="text-align:right;font-family:'Fredoka One',cursive;font-size:.85rem;color:var(--muted);margin-bottom:6px" id="bl-timer-label">10s</div>
+      </div>
+      <div class="blitz-q" id="bl-q"></div>
+      <div class="blitz-opts" id="bl-opts"></div>
+      <div class="game-over-box" id="bl-over" style="display:none">
+        <div style="font-size:3.5rem;margin-bottom:8px" id="bl-over-emoji">⚡</div>
+        <h2 id="bl-over-title">Blitz Over!</h2>
+        <p id="bl-over-msg"></p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-game" onclick="startBlitz()">🔄 Play Again</button>
+          <button class="btn btn-shop" onclick="showTab('shop',document.getElementById('tab-shop'))">💅 Spend Coins</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AVATAR SHOP ═══ -->
+<div id="shop" class="section">
+  <div style="text-align:center;margin-bottom:16px">
+    <div style="font-family:'Fredoka One',cursive;font-size:1.6rem;color:var(--hot);margin-bottom:2px">💅 Avatar Studio 💅</div>
+    <p style="color:var(--muted);font-weight:600;font-size:.86rem">Spend your coins to make Margot fabulous! 🌸</p>
+  </div>
+  <div class="shop-layout">
+    <div class="avatar-preview">
+      <h3>✨ Your Look</h3>
+      <div class="avatar-canvas-wrap">
+        <canvas id="avatar-canvas" width="140" height="180"></canvas>
+      </div>
+      <div class="avatar-coin-display">🪙 <span id="shop-coins">0</span></div>
+    </div>
+    <div class="shop-panel" id="shop-panel"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="unlock-modal" style="display:none">
+  <div class="modal-box">
+    <span class="modal-emoji" id="modal-emoji">🎮</span>
+    <h2 id="modal-title">Unlocked!</h2>
+    <p id="modal-msg"></p>
+    <button class="btn btn-game" id="modal-btn" style="font-size:1rem;padding:12px 32px" onclick="closeModal()">Let's go! 🎉</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// AUDIO
+// ═══════════════════════════════════════════════════════════
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function tone(f,t,v,s,d){const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,AC.currentTime+s);g.gain.linearRampToValueAtTime(v,AC.currentTime+s+.04);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+s+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+s);o.stop(AC.currentTime+s+d+.05)}
+function playHappy(){[523,659,784,1047].forEach((f,i)=>tone(f,'sine',.2,i*.11,.26))}
+function playSad(){[392,349,311,261].forEach((f,i)=>tone(f,'triangle',.16,i*.13,.3))}
+function playFlip(){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(300,AC.currentTime);o.frequency.linearRampToValueAtTime(600,AC.currentTime+.12);g.gain.setValueAtTime(.09,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.22)}
+function playUnlock(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,'sine',.18,i*.09,.32))}
+function playCoin(){tone(1200,'sine',.14,0,.12);tone(1500,'sine',.12,.08,.1)}
+function playCatch(){[880,1108].forEach((f,i)=>tone(f,'sine',.16,i*.07,.18))}
+function playMiss(){tone(200,'sawtooth',.13,0,.38)}
+function playTick(){tone(800,'square',.06,0,.06)}
+function playBlitzRight(){[660,880].forEach((f,i)=>tone(f,'sine',.15,i*.06,.18))}
+function playBlitzWrong(){tone(180,'sawtooth',.12,0,.3)}
+
+// ═══════════════════════════════════════════════════════════
+// FX
+// ═══════════════════════════════════════════════════════════
+const CC=['#FF6EB4','#C855F0','#FFD600','#3DD68C','#FF4D6D','#FFB3D9','#B57BF7'];
+function confetti(n=50){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='confetti-piece';e.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${CC[Math.floor(Math.random()*CC.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.2+Math.random()*1.8}s;animation-delay:${Math.random()*.5}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}}
+function burst(emoji,x,y,sz=2){const e=document.createElement('div');e.className='starburst';e.textContent=emoji;e.style.cssText=`left:${x}px;top:${y}px;font-size:${sz}rem`;document.body.appendChild(e);setTimeout(()=>e.remove(),800)}
+function coinPop(x,y,amt){const e=document.createElement('div');e.className='coin-pop';e.textContent=`+${amt}🪙`;e.style.cssText=`left:${x}px;top:${y}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let coins=0,totalCorrect=0,quizStreak=0,sessionStreak=0;
+const UNLOCKS={creature:2,cell:8,blitz:15};
+let unlocked={creature:false,cell:false,blitz:false};
+let activeGame=null;
+
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+const FLASHCARDS=[
+  {topic:"Hierarchy",q:"What are the 8 levels of classification in order?",a:"Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species"},
+  {topic:"Hierarchy",q:"Memory sentence for the 8 levels?",a:"\"Dear King Philip Came Over For Good Soup\""},
+  {topic:"Hierarchy",q:"Which level is broadest — Kingdom or Phylum?",a:"Kingdom — it sits above Phylum and contains far more organisms."},
+  {topic:"Hierarchy",q:"Which level is the most specific?",a:"Species — organisms at species level can interbreed and produce fertile offspring."},
+  {topic:"Five Kingdoms",q:"Name the five kingdoms.",a:"Animalia, Plantae, Fungi, Protista, Monera (bacteria)"},
+  {topic:"Five Kingdoms",q:"Which kingdom contains bacteria?",a:"Monera — the only kingdom with prokaryotic cells (no true nucleus)."},
+  {topic:"Five Kingdoms",q:"Which kingdoms are mainly autotrophic?",a:"Plantae — plants make food via photosynthesis. Some Protista and Monera too."},
+  {topic:"Five Kingdoms",q:"How do Fungi obtain nutrition?",a:"Heterotrophic — absorb nutrients by secreting enzymes and breaking down dead matter."},
+  {topic:"Five Kingdoms",q:"Give an example of a Protist.",a:"Amoeba or algae. Protists are mostly single-celled eukaryotes."},
+  {topic:"Nutrition",q:"What is autotrophic nutrition?",a:"Making your own food using sunlight (photosynthesis) or chemicals."},
+  {topic:"Nutrition",q:"What is heterotrophic nutrition?",a:"Getting energy by consuming other organisms."},
+  {topic:"Nutrition",q:"What is photosynthesis?",a:"Plants use sunlight, water, and CO₂ to produce glucose and oxygen."},
+  {topic:"Nomenclature",q:"What is binomial nomenclature?",a:"The two-part scientific naming system (Genus + species) used by scientists worldwide."},
+  {topic:"Nomenclature",q:"In Homo sapiens, which part is the genus?",a:"Homo — the first word, always written with a capital letter."},
+  {topic:"Nomenclature",q:"Rules for writing a scientific name?",a:"Genus capitalised, species lowercase, both italicised when typed."},
+  {topic:"Nomenclature",q:"Scientific name for the domestic cat?",a:"Felis catus — Felis is the genus, catus is the species."},
+  {topic:"Cell Types",q:"Key difference between prokaryotic and eukaryotic cells?",a:"Prokaryotic = NO nucleus. Eukaryotic = TRUE nucleus enclosing the DNA."},
+  {topic:"Cell Types",q:"Which kingdoms have prokaryotic cells?",a:"Only Monera (bacteria). All others are eukaryotic."},
+  {topic:"Cell Types",q:"Do prokaryotic cells have mitochondria?",a:"No — prokaryotes have no membrane-bound organelles at all."},
+  {topic:"Cell Structure",q:"What does the nucleus do?",a:"Contains DNA and controls all cell activity — the cell's control centre."},
+  {topic:"Cell Structure",q:"What do mitochondria do?",a:"Site of respiration — convert glucose and oxygen into energy (ATP)."},
+  {topic:"Cell Structure",q:"What is special about chloroplasts?",a:"Found only in plant cells — contain chlorophyll, site of photosynthesis."},
+  {topic:"Cell Structure",q:"What do ribosomes do?",a:"Make proteins. Found in all cells."},
+  {topic:"Cell Structure",q:"What does the cell membrane do?",a:"Controls what enters and leaves the cell — a selective barrier."},
+  {topic:"Cell Structure",q:"Which structures are only in plant cells?",a:"Cell wall, chloroplasts, and a large permanent vacuole."},
+  {topic:"Vertebrates",q:"Name the five classes of vertebrates.",a:"Fish, Amphibians, Reptiles, Birds, Mammals"},
+  {topic:"Vertebrates",q:"What makes mammals unique?",a:"Warm-blooded, hair/fur, mostly live births, feed young with milk."},
+  {topic:"Vertebrates",q:"How do amphibians differ from reptiles in reproduction?",a:"Amphibians lay shell-less eggs in water; reptiles lay leathery eggs on land."},
+  {topic:"Vertebrates",q:"What does cold-blooded mean?",a:"Body temperature changes with surroundings (ectothermic)."},
+  {topic:"Vertebrates",q:"Which vertebrates are warm-blooded?",a:"Birds and Mammals — they maintain constant internal temperature (endothermic)."},
+  {topic:"Invertebrates",q:"What defines an invertebrate?",a:"An animal WITHOUT a backbone (vertebral column)."},
+  {topic:"Invertebrates",q:"Insects: how many legs and 3 body parts?",a:"6 legs. Head, Thorax, Abdomen."},
+  {topic:"Invertebrates",q:"How to tell an arachnid from an insect?",a:"Arachnids: 8 legs, 2 body parts. Insects: 6 legs, 3 body parts."},
+  {topic:"Invertebrates",q:"Give two examples of crustaceans.",a:"Crab, lobster — mostly aquatic with a hard shell."},
+  {topic:"Invertebrates",q:"What are echinoderms?",a:"Marine invertebrates with spiny skin and 5-point symmetry. E.g. starfish, sea urchin."},
+  {topic:"ID Keys",q:"What is a dichotomous key?",a:"A tool identifying organisms using yes/no questions about visible features."},
+  {topic:"ID Keys",q:"First question when classifying an unknown animal?",a:"Does it have a backbone? → separates vertebrates from invertebrates."},
+  {topic:"ID Keys",q:"Name 4 features used to classify an unknown organism.",a:"Body covering, number of legs, reproduction method, warm- or cold-blooded."},
+];
+
+const QUIZ=[
+  {topic:"Hierarchy",q:"Which sequence is correct for the classification hierarchy?",opts:["Kingdom→Phylum→Class→Order→Family→Genus→Species","Phylum→Kingdom→Class→Order→Family→Genus→Species","Kingdom→Class→Phylum→Order→Family→Genus→Species","Kingdom→Phylum→Order→Class→Family→Genus→Species"],ans:0,explain:"Kingdom→Phylum→Class→Order→Family→Genus→Species. Dear King Philip Came Over For Good Soup! 🍲"},
+  {topic:"Hierarchy",q:"Same Genus, different Species — what does this mean?",opts:["Identical in every way","Very closely related but can't breed successfully","From different kingdoms","Same diet"],ans:1,explain:"Same Genus = very closely related. Different Species = can't interbreed successfully. 🌿"},
+  {topic:"Hierarchy",q:"Which level contains the MOST different types of organisms?",opts:["Species","Genus","Family","Kingdom"],ans:3,explain:"Kingdom is the broadest level — contains the greatest variety. 📊"},
+  {topic:"Five Kingdoms",q:"Single-celled organism with a nucleus that makes its own food?",opts:["Monera","Fungi","Protista","Animalia"],ans:2,explain:"Has a nucleus (not Monera) + makes own food (not Fungi/Animalia). Protista! 🔬"},
+  {topic:"Five Kingdoms",q:"Which is true of the Monera kingdom?",opts:["All autotrophic","Eukaryotic cells","Only kingdom with prokaryotic cells","Includes mushrooms"],ans:2,explain:"Monera (bacteria) are the only prokaryotes — no true nucleus! 🦠"},
+  {topic:"Five Kingdoms",q:"How do Fungi obtain nutrition?",opts:["Photosynthesis","Absorbing nutrients from dead/living matter","Eating other organisms","Through skin"],ans:1,explain:"Fungi secrete enzymes to break things down and absorb nutrients. 🍄"},
+  {topic:"Nutrition",q:"What is autotrophic nutrition?",opts:["Eating others for energy","Absorbing from environment","Producing own food using sunlight or chemicals","Storing food in organs"],ans:2,explain:"Autotrophs like plants produce own food via photosynthesis! 🌱"},
+  {topic:"Nutrition",q:"Correct photosynthesis equation?",opts:["Glucose+O₂→CO₂+H₂O","CO₂+H₂O→Glucose+O₂","Glucose+H₂O→CO₂+O₂","Sunlight+O₂→Glucose+H₂O"],ans:1,explain:"CO₂ + H₂O + sunlight → Glucose + O₂. ☀️"},
+  {topic:"Nomenclature",q:"Student writes 'homo Sapiens'. What two mistakes?",opts:["Should be one word","Homo capitalised AND italicised/underlined","Sapiens capitalised, Homo lowercase","Wrong language"],ans:1,explain:"Homo=capital. sapiens=lowercase. Both italicised/underlined. ✍️"},
+  {topic:"Nomenclature",q:"In Panthera leo, the species name is?",opts:["Panthera","leo","Panthera leo","Leon"],ans:1,explain:"Second word = always the species name. 🦁"},
+  {topic:"Nomenclature",q:"Why use Latin names rather than common names?",opts:["Shorter","Universal — understood in all countries","Common names copyrighted","Taught in all schools"],ans:1,explain:"'Ladybird' UK = 'ladybug' US. Scientific names are universal! 🌍"},
+  {topic:"Cell Types",q:"Which feature is in eukaryotic cells but NOT prokaryotic?",opts:["Cell membrane","Ribosomes","Cytoplasm","Nucleus enclosed by a membrane"],ans:3,explain:"Prokaryotes have no nuclear membrane. Eukaryotes have a true nucleus! 🔬"},
+  {topic:"Cell Types",q:"You find a bacterium. What's inside?",opts:["Mitochondria and nucleus","Ribosomes and DNA floating in cytoplasm","Chloroplasts and cell wall","Nucleus and vacuole"],ans:1,explain:"Bacteria: ribosomes + DNA, NO nucleus or mitochondria. 🦠"},
+  {topic:"Cell Structure",q:"Which structure is only in plant cells?",opts:["Mitochondria","Cell membrane","Ribosome","Chloroplast"],ans:3,explain:"Chloroplasts are exclusive to plant cells! 🌿"},
+  {topic:"Cell Structure",q:"Which organelle makes proteins?",opts:["Mitochondria","Nucleus","Ribosomes","Vacuole"],ans:2,explain:"Ribosomes are the protein factories — in ALL cells! ⚙️"},
+  {topic:"Cell Structure",q:"What if a plant cell lost its chloroplasts?",opts:["Can't produce any energy","Can't photosynthesise","Dies immediately","Grows larger"],ans:1,explain:"No chloroplasts = no photosynthesis = no glucose from sunlight. 🌞"},
+  {topic:"Vertebrates",q:"Frog lays eggs in pond, tadpoles live in water. Which class?",opts:["Fish","Reptile","Amphibian","Mammal"],ans:2,explain:"Amphibians lay eggs in water, cold-blooded, young are aquatic. 🐸"},
+  {topic:"Vertebrates",q:"Which vertebrate class ONLY feeds young with milk?",opts:["Birds","Reptiles","Amphibians","Mammals"],ans:3,explain:"Mammals are unique in producing milk! 🐄"},
+  {topic:"Vertebrates",q:"Snake: cold-blooded, leathery eggs on land. What class?",opts:["Amphibian","Reptile","Bird","Fish"],ans:1,explain:"Reptiles = cold-blooded + leathery eggs on land. 🐍"},
+  {topic:"Vertebrates",q:"What does 'endothermic' mean?",opts:["Cold-blooded","Warm-blooded — constant internal temperature","Feeds on insects","Lives in water and land"],ans:1,explain:"Birds & mammals generate their own body heat! 🔥"},
+  {topic:"Invertebrates",q:"8 legs, 2 body parts, no wings. Which group?",opts:["Insect","Crustacean","Arachnid","Myriapod"],ans:2,explain:"8 legs + 2 body parts = Arachnid! 🕷️"},
+  {topic:"Invertebrates",q:"Which group do crabs and lobsters belong to?",opts:["Arachnids","Insects","Crustaceans","Echinoderms"],ans:2,explain:"Crustaceans: hard exoskeleton, 10+ legs, two pairs of antennae. 🦀"},
+  {topic:"Invertebrates",q:"Starfish: spiny skin, five arms. Which group?",opts:["Mollusc","Annelid","Echinoderm","Cnidarian"],ans:2,explain:"Echinoderms have 5-point symmetry and live in the sea! ⭐"},
+  {topic:"Invertebrates",q:"Features that define an insect?",opts:["8 legs, 2 body parts, exoskeleton","6 legs, 3 body parts, exoskeleton","10 legs, hard shell, aquatic","6 legs, soft body, shell"],ans:1,explain:"6 legs + 3 body segments (head, thorax, abdomen) + exoskeleton. 🐝"},
+  {topic:"ID Keys",q:"What type of questions does a dichotomous key ask?",opts:["Long open questions","Yes/No about observable features","About where found","About diet"],ans:1,explain:"Dichotomous = 'divided into two'. Yes or no based on what you observe! 🔑"},
+  {topic:"ID Keys",q:"Organism: backbone, scales, gills. What is it?",opts:["Reptile","Amphibian","Fish","Mammal"],ans:2,explain:"Backbone + scales + gills = FISH! 🐟"},
+  {topic:"ID Keys",q:"No backbone, soft body, lives in a shell. Which group?",opts:["Mollusc","Annelid","Echinoderm","Crustacean"],ans:0,explain:"Soft body + shell = Mollusc! e.g. snails, clams. 🐌"},
+];
+
+const CREATURES=[
+  {emoji:"🐝",name:"Bee",correct:"Insect",wrong:["Arachnid","Crustacean","Mollusc"]},
+  {emoji:"🕷️",name:"Spider",correct:"Arachnid",wrong:["Insect","Crustacean","Worm"]},
+  {emoji:"🐸",name:"Frog",correct:"Amphibian",wrong:["Reptile","Fish","Mammal"]},
+  {emoji:"🐍",name:"Snake",correct:"Reptile",wrong:["Amphibian","Bird","Mammal"]},
+  {emoji:"🦈",name:"Shark",correct:"Fish",wrong:["Mammal","Reptile","Amphibian"]},
+  {emoji:"🐳",name:"Whale",correct:"Mammal",wrong:["Fish","Bird","Reptile"]},
+  {emoji:"🦅",name:"Eagle",correct:"Bird",wrong:["Reptile","Mammal","Insect"]},
+  {emoji:"🦀",name:"Crab",correct:"Crustacean",wrong:["Insect","Arachnid","Mollusc"]},
+  {emoji:"🐌",name:"Snail",correct:"Mollusc",wrong:["Worm","Crustacean","Insect"]},
+  {emoji:"🌟",name:"Starfish",correct:"Echinoderm",wrong:["Mollusc","Cnidarian","Worm"]},
+  {emoji:"🦎",name:"Lizard",correct:"Reptile",wrong:["Amphibian","Mammal","Bird"]},
+  {emoji:"🐢",name:"Turtle",correct:"Reptile",wrong:["Amphibian","Fish","Mollusc"]},
+  {emoji:"🐙",name:"Octopus",correct:"Mollusc",wrong:["Crustacean","Echinoderm","Fish"]},
+  {emoji:"🦋",name:"Butterfly",correct:"Insect",wrong:["Arachnid","Mollusc","Bird"]},
+  {emoji:"🦞",name:"Lobster",correct:"Crustacean",wrong:["Insect","Arachnid","Mollusc"]},
+  {emoji:"🐠",name:"Clownfish",correct:"Fish",wrong:["Amphibian","Reptile","Crustacean"]},
+  {emoji:"🐧",name:"Penguin",correct:"Bird",wrong:["Fish","Mammal","Reptile"]},
+  {emoji:"🐊",name:"Crocodile",correct:"Reptile",wrong:["Amphibian","Mammal","Fish"]},
+  {emoji:"🦭",name:"Seal",correct:"Mammal",wrong:["Fish","Reptile","Bird"]},
+  {emoji:"🐛",name:"Caterpillar",correct:"Insect",wrong:["Worm","Mollusc","Arachnid"]},
+];
+
+const CELL_ORGANELLES=[
+  {name:"Nucleus",emoji:"🔵",desc:"Controls cell activity",plant:true,animal:true},
+  {name:"Mitochondria",emoji:"🟠",desc:"Makes energy (ATP)",plant:true,animal:true},
+  {name:"Ribosome",emoji:"🟣",desc:"Makes proteins",plant:true,animal:true},
+  {name:"Cell membrane",emoji:"🟡",desc:"Controls entry/exit",plant:true,animal:true},
+  {name:"Chloroplast",emoji:"🟢",desc:"Photosynthesis (plants only)",plant:true,animal:false},
+  {name:"Cell wall",emoji:"🟤",desc:"Rigid support (plants only)",plant:true,animal:false},
+  {name:"Vacuole",emoji:"⚪",desc:"Stores water/nutrients",plant:true,animal:false},
+];
+
+// ═══════════════════════════════════════════════════════════
+// SHOP DATA
+// ═══════════════════════════════════════════════════════════
+const SHOP_CATS=[
+  {id:'bg',label:'🎨 Background',items:[
+    {id:'bg0',name:'Plain',emoji:'⬜',price:0,free:true},
+    {id:'bg1',name:'Starry',emoji:'🌌',price:15},
+    {id:'bg2',name:'Rainbow',emoji:'🌈',price:20},
+    {id:'bg3',name:'Flowers',emoji:'🌸',price:25},
+    {id:'bg4',name:'Lab',emoji:'🔬',price:30},
+    {id:'bg5',name:'Space',emoji:'🚀',price:40},
+  ]},
+  {id:'skin',label:'👤 Skin Tone',items:[
+    {id:'sk0',name:'Peach',emoji:'🎀',price:0,free:true},
+    {id:'sk1',name:'Honey',emoji:'🍯',price:5},
+    {id:'sk2',name:'Bronze',emoji:'🤎',price:5},
+    {id:'sk3',name:'Ebony',emoji:'🖤',price:5},
+  ]},
+  {id:'hair',label:'💇 Hair',items:[
+    {id:'h0',name:'Brown',emoji:'🟫',price:0,free:true},
+    {id:'h1',name:'Blonde',emoji:'💛',price:10},
+    {id:'h2',name:'Pink',emoji:'🩷',price:15},
+    {id:'h3',name:'Purple',emoji:'💜',price:15},
+    {id:'h4',name:'Rainbow',emoji:'🌈',price:30},
+    {id:'h5',name:'Silver',emoji:'🩶',price:20},
+  ]},
+  {id:'outfit',label:'👗 Outfit',items:[
+    {id:'o0',name:'Lab Coat',emoji:'🥼',price:0,free:true},
+    {id:'o1',name:'Princess',emoji:'👑',price:20},
+    {id:'o2',name:'Space Suit',emoji:'👩‍🚀',price:35},
+    {id:'o3',name:'Butterfly',emoji:'🦋',price:25},
+    {id:'o4',name:'Witch',emoji:'🧙‍♀️',price:30},
+    {id:'o5',name:'Superhero',emoji:'🦸‍♀️',price:40},
+  ]},
+  {id:'acc',label:'✨ Accessory',items:[
+    {id:'ac0',name:'None',emoji:'❌',price:0,free:true},
+    {id:'ac1',name:'Glasses',emoji:'🤓',price:8},
+    {id:'ac2',name:'Crown',emoji:'👑',price:20},
+    {id:'ac3',name:'Flowers',emoji:'💐',price:12},
+    {id:'ac4',name:'Stars',emoji:'⭐',price:15},
+    {id:'ac5',name:'Wand',emoji:'🪄',price:25},
+  ]},
+  {id:'pet',label:'🐾 Pet',items:[
+    {id:'p0',name:'None',emoji:'❌',price:0,free:true},
+    {id:'p1',name:'Cat',emoji:'🐱',price:15},
+    {id:'p2',name:'Bunny',emoji:'🐰',price:15},
+    {id:'p3',name:'Dragon',emoji:'🐉',price:40},
+    {id:'p4',name:'Unicorn',emoji:'🦄',price:50},
+    {id:'p5',name:'Frog',emoji:'🐸',price:20},
+  ]},
+];
+let avatarOwned={bg:'bg0',skin:'sk0',hair:'h0',outfit:'o0',acc:'ac0',pet:'p0'};
+let avatarEquipped={bg:'bg0',skin:'sk0',hair:'h0',outfit:'o0',acc:'ac0',pet:'p0'};
+
+// ═══════════════════════════════════════════════════════════
+// COINS + UNLOCK
+// ═══════════════════════════════════════════════════════════
+function addCoins(n,x,y){
+  coins+=n;
+  updateCoinDisplay();
+  playCoin();
+  if(x&&y) coinPop(x,y,n);
+}
+function updateCoinDisplay(){
+  document.getElementById('coin-display').textContent=coins;
+  document.getElementById('shop-coins').textContent=coins;
+}
+function checkUnlocks(streak){
+  if(!unlocked.creature&&streak>=UNLOCKS.creature){
+    unlocked.creature=true;
+    showModal('🎮','Creature Catcher Unlocked!',`You got ${UNLOCKS.creature} in a row — amazing! 🌟 Catch creatures by classifying them before they hit the ground!`,'🎮 Play Now!',()=>openGame('creature'));
+    playUnlock();confetti(60);buildUnlockGrid();
+  }else if(!unlocked.cell&&totalCorrect>=UNLOCKS.cell){
+    unlocked.cell=true;
+    showModal('🔬','Cell Builder Unlocked!',`${UNLOCKS.cell} correct answers — brilliant! 🧬 Tap the right organelles to build cells!`,'🔬 Play Now!',()=>openGame('cell'));
+    playUnlock();confetti(70);buildUnlockGrid();
+  }else if(!unlocked.blitz&&totalCorrect>=UNLOCKS.blitz){
+    unlocked.blitz=true;
+    showModal('⚡','Kingdom Blitz Unlocked!',`${UNLOCKS.blitz} correct answers — you legend! ⚡ Answer as fast as you can before the timer runs out!`,'⚡ Play Now!',()=>openGame('blitz'));
+    playUnlock();confetti(80);buildUnlockGrid();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════════════
+function showTab(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el)el.classList.add('active');
+  if(id==='quiz'&&qIdx===0&&!qAnswered)initQuiz();
+  if(id==='shop'){buildShop();drawAvatar();}
+  if(id==='games')buildUnlockGrid();
+}
+
+// ═══════════════════════════════════════════════════════════
+// BANNER + MODAL
+// ═══════════════════════════════════════════════════════════
+function showBanner(msg,dur=3200){
+  const b=document.getElementById('streak-banner');
+  b.textContent=msg;b.classList.add('show');
+  clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),dur);
+}
+let _modalCb=null;
+function showModal(emoji,title,msg,btnLabel,cb){
+  document.getElementById('modal-emoji').textContent=emoji;
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-msg').textContent=msg;
+  document.getElementById('modal-btn').textContent=btnLabel;
+  _modalCb=cb;
+  document.getElementById('unlock-modal').style.display='flex';
+}
+function closeModal(){
+  document.getElementById('unlock-modal').style.display='none';
+  if(_modalCb){_modalCb();_modalCb=null;}
+}
+
+// ═══════════════════════════════════════════════════════════
+// FLASHCARDS
+// ═══════════════════════════════════════════════════════════
+let fcCards=[...FLASHCARDS],fcIdx=0,fcFlipped=false;
+let fcRatings=new Array(FLASHCARDS.length).fill(null),fcFilter='All';
+const allTopics=['All',...new Set(FLASHCARDS.map(f=>f.topic))];
+function buildFilterButtons(){
+  const w=document.getElementById('fc-filter');w.innerHTML='';
+  allTopics.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='filter-btn'+(t===fcFilter?' active':'');
+    b.textContent=t;b.onclick=()=>{fcFilter=t;applyFCFilter();buildFilterButtons()};
+    w.appendChild(b);
+  });
+}
+function applyFCFilter(){
+  fcCards=fcFilter==='All'?[...FLASHCARDS]:FLASHCARDS.filter(f=>f.topic===fcFilter);
+  fcIdx=0;fcRatings=new Array(fcCards.length).fill(null);renderFC();
+}
+function renderFC(){
+  const c=fcCards[fcIdx];
+  document.getElementById('fc-question').textContent=c.q;
+  document.getElementById('fc-answer').textContent=c.a;
+  document.getElementById('fc-badge').textContent='🏷 '+c.topic;
+  document.getElementById('fc-progress').textContent=`Card ${fcIdx+1} of ${fcCards.length}`;
+  document.getElementById('fc-prev').disabled=fcIdx===0;
+  document.getElementById('fc-next').disabled=fcIdx===fcCards.length-1;
+  document.getElementById('card-inner').classList.remove('flipped');
+  document.getElementById('fc-rating').classList.remove('show');
+  fcFlipped=false;renderDots();
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('card-inner').classList.toggle('flipped',fcFlipped);
+  if(fcFlipped){playFlip();document.getElementById('fc-rating').classList.add('show');}
+  else document.getElementById('fc-rating').classList.remove('show');
+}
+function rateCard(r){
+  fcRatings[fcIdx]=r;
+  if(r==='got-it')playHappy();else if(r==='missed')playSad();
+  renderDots();if(fcIdx<fcCards.length-1){fcIdx++;renderFC();}
+}
+function fcNav(dir){fcIdx=Math.max(0,Math.min(fcCards.length-1,fcIdx+dir));renderFC();}
+function renderDots(){
+  const w=document.getElementById('fc-dots');w.innerHTML='';
+  fcRatings.forEach((r,i)=>{
+    const d=document.createElement('div');d.className='score-dot'+(r?' '+r:'');
+    d.style.outline=i===fcIdx?'2.5px solid #E91E8C':'none';d.style.outlineOffset='2px';
+    w.appendChild(d);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════════
+let qIdx=0,qScore=0,qAnswered=false,qResults=[],quizOrder=[];
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function initQuiz(){
+  quizOrder=shuffle(QUIZ);qIdx=0;qScore=0;qAnswered=false;qResults=[];quizStreak=0;
+  document.getElementById('quiz-body').style.display='block';
+  document.getElementById('quiz-results').style.display='none';
+  renderQuestion();
+}
+function renderQuestion(){
+  const q=quizOrder[qIdx];
+  document.getElementById('q-progress').textContent=`Q ${qIdx+1}/${quizOrder.length}`;
+  document.getElementById('q-score-live').textContent=`⭐${qScore} 🔥${quizStreak} 🪙${coins}`;
+  document.getElementById('q-bar').style.width=`${(qIdx/quizOrder.length)*100}%`;
+  document.getElementById('q-topic').textContent=q.topic;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-next').style.display='none';
+  const fb=document.getElementById('q-feedback');fb.className='feedback-box';fb.textContent='';
+  qAnswered=false;
+  const opts=document.getElementById('q-options');opts.innerHTML='';
+  const letters=['A','B','C','D'];
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option';
+    btn.innerHTML=`<span class="opt-letter">${letters[i]}</span>${opt}`;
+    btn.onclick=()=>quizAnswer(i,btn);opts.appendChild(btn);
+  });
+}
+function quizAnswer(chosen,btnEl){
+  if(qAnswered)return;qAnswered=true;
+  const q=quizOrder[qIdx];const correct=chosen===q.ans;
+  let coinEarned=0;
+  if(correct){
+    qScore++;quizStreak++;sessionStreak++;totalCorrect++;
+    coinEarned=1+(quizStreak>=5?2:quizStreak>=3?1:0);
+    addCoins(coinEarned);
+    checkUnlocks(quizStreak);
+  }else{quizStreak=0;sessionStreak=0;}
+  document.querySelectorAll('.option').forEach((b,i)=>{
+    b.classList.add('locked');
+    if(i===q.ans)b.classList.add('correct');
+    else if(i===chosen&&!correct)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('q-feedback');
+  fb.className='feedback-box show '+(correct?'correct-fb':'wrong-fb');
+  fb.textContent=(correct?'🎉 Correct! ':'💡 Not quite — ')+q.explain;
+  const card=document.getElementById('quiz-card-el');
+  const r=btnEl.getBoundingClientRect();
+  if(correct){
+    playHappy();confetti(28);
+    card.classList.add('bounce');setTimeout(()=>card.classList.remove('bounce'),500);
+    burst('⭐',r.left+r.width/2-16,r.top-36);
+    coinPop(r.left+r.width/2,r.top-10,coinEarned);
+    const left=UNLOCKS.creature-quizStreak;
+    if(!unlocked.creature&&left>0)showBanner(`🔥 ${quizStreak} in a row! ${left} more to unlock Creature Catcher 🎮`);
+    if(quizStreak>0&&quizStreak%5===0&&unlocked.creature)showBanner(`🔥 ${quizStreak} in a row! You're unstoppable!`);
+  }else{playSad();card.classList.add('shake');setTimeout(()=>card.classList.remove('shake'),450);}
+  qResults.push({q:q.q,correct,topic:q.topic,explain:q.explain,chosen,right:q.ans,opts:q.opts});
+  document.getElementById('q-next').style.display='inline-flex';
+  document.getElementById('q-score-live').textContent=`⭐${qScore} 🔥${quizStreak} 🪙${coins}`;
+}
+function nextQuestion(){qIdx++;if(qIdx>=quizOrder.length)showResults();else renderQuestion();}
+function showResults(){
+  document.getElementById('quiz-body').style.display='none';
+  document.getElementById('quiz-results').style.display='block';
+  const pct=Math.round((qScore/quizOrder.length)*100);
+  const circle=document.getElementById('r-circle');
+  circle.style.color=pct>=80?'#3DD68C':pct>=60?'#F59E0B':'#FF4D6D';
+  document.getElementById('r-num').textContent=qScore;
+  document.getElementById('r-den').textContent=`/ ${quizOrder.length}`;
+  if(pct>=80){playHappy();confetti(70);}else if(pct>=60)playFlip();else playSad();
+  let title,sub;
+  if(pct===100){title="PERFECT! 🎉🌸";sub="Absolute biology superstar! 💖";}
+  else if(pct>=80){title="Amazing! 🌟";sub="So close to perfect! 💪";}
+  else if(pct>=60){title="Good effort! 👍";sub="Getting there! Check the flashcards for tricky topics. 📇";}
+  else{title="Keep going! 💜";sub="Don't worry — practise on the cards and try again! 🌸";}
+  document.getElementById('r-title').textContent=title;
+  document.getElementById('r-sub').textContent=sub;
+  const bd=document.getElementById('r-breakdown');
+  bd.innerHTML='<div style="font-family:Fredoka One,cursive;font-size:1rem;color:var(--hot);margin-bottom:10px">Your answers:</div>';
+  qResults.forEach(r=>{
+    const d=document.createElement('div');d.className='result-item';
+    d.innerHTML=`<div>${r.correct?'✅':'❌'}</div><div><div class="ri-q">${r.q}</div>${!r.correct?`<div class="ri-a">✔ ${r.opts[r.right]}</div>`:''}</div>`;
+    bd.appendChild(d);
+  });
+}
+function restartQuiz(){initQuiz();}
+
+// ═══════════════════════════════════════════════════════════
+// GAMES HUB
+// ═══════════════════════════════════════════════════════════
+const GAME_DEFS=[
+  {id:'creature',emoji:'🎮',name:'Creature Catcher',desc:'Classify falling creatures before they hit the ground!',unlock:UNLOCKS.creature,unlockDesc:'Get 2 in a row in the quiz',fn:startCreatureCatcher},
+  {id:'cell',emoji:'🔬',name:'Cell Builder',desc:'Tap the right organelles to build plant and animal cells!',unlock:UNLOCKS.cell,unlockDesc:`Get ${UNLOCKS.cell} correct answers`,fn:startCellBuilder},
+  {id:'blitz',emoji:'⚡',name:'Kingdom Blitz',desc:'Fast-fire questions — answer before the timer runs out!',unlock:UNLOCKS.blitz,unlockDesc:`Get ${UNLOCKS.blitz} correct answers`,fn:startBlitz},
+];
+function buildUnlockGrid(){
+  const g=document.getElementById('unlock-grid');g.innerHTML='';
+  ['game-creature','game-cell','game-blitz'].forEach(id=>document.getElementById(id).style.display='none');
+  GAME_DEFS.forEach(gd=>{
+    const isUnlocked=unlocked[gd.id];
+    const div=document.createElement('div');
+    div.className='unlock-card'+(isUnlocked?'  unlocked':' locked');
+    const progress=gd.id==='creature'?`${Math.min(quizStreak,gd.unlock)}/${gd.unlock} streak`:
+                   `${Math.min(totalCorrect,gd.unlock)}/${gd.unlock} correct`;
+    div.innerHTML=`
+      <div class="unlock-emoji">${gd.emoji}</div>
+      <h3>${gd.name}</h3>
+      <p>${gd.desc}</p>
+      <span class="unlock-req ${isUnlocked?'done':'todo'}">${isUnlocked?'✅ Unlocked!':'🔒 '+gd.unlockDesc}</span>
+      ${!isUnlocked?`<div style="font-size:.72rem;color:var(--muted);font-weight:700;margin-bottom:8px">${progress}</div>`:''}
+    `;
+    if(isUnlocked){
+      const btn=document.createElement('button');
+      btn.className='btn btn-game';btn.textContent='▶ Play';btn.style.fontSize='.88rem';btn.style.padding='8px 18px';
+      btn.onclick=()=>openGame(gd.id);
+      div.appendChild(btn);
+    }
+    g.appendChild(div);
+  });
+}
+function openGame(id){
+  buildUnlockGrid();
+  document.getElementById(`game-${id}`).style.display='block';
+  GAME_DEFS.find(g=>g.id===id).fn();
+  document.getElementById(`game-${id}`).scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// GAME 1: CREATURE CATCHER
+// ═══════════════════════════════════════════════════════════
+let ccScore=0,ccStreak=0,ccLives=3,ccLevel=1,ccRunning=false;
+let ccCreature=null,ccY=0,ccSpeed=0.5,ccAnswered=false,ccRAF=null;
+const ccCanvas=document.getElementById('cc-canvas');
+const ccCtx=ccCanvas.getContext('2d');
+
+function startCreatureCatcher(){
+  ccScore=0;ccStreak=0;ccLives=3;ccLevel=1;ccAnswered=false;ccRunning=true;
+  document.getElementById('cc-over').style.display='none';
+  document.getElementById('cc-opts').style.display='grid';
+  document.getElementById('cc-q').parentElement.style.display='block';
+  updateCCStats();ccNextCreature();
+  if(ccRAF)cancelAnimationFrame(ccRAF);ccLoop();
+}
+function ccNextCreature(){
+  const c=CREATURES[Math.floor(Math.random()*CREATURES.length)];
+  const opts=shuffle([c.correct,...shuffle(c.wrong).slice(0,3)]);
+  ccCreature={...c,opts};ccY=0;ccAnswered=false;
+  ccSpeed=0.38+ccLevel*0.14;
+  document.getElementById('cc-q').textContent=`What type of animal is the ${c.name}?`;
+  const w=document.getElementById('cc-opts');w.innerHTML='';
+  opts.forEach(o=>{
+    const btn=document.createElement('button');btn.className='game-opt';btn.textContent=o;
+    btn.onclick=()=>ccAnswer(o,c.correct,btn);w.appendChild(btn);
+  });
+}
+function ccAnswer(chosen,correct,btnEl){
+  if(ccAnswered)return;ccAnswered=true;
+  const ok=chosen===correct;
+  document.querySelectorAll('.game-opt').forEach(b=>{
+    b.classList.add('locked');
+    if(b.textContent===correct)b.classList.add('correct');
+    else if(b===btnEl&&!ok)b.classList.add('wrong');
+  });
+  if(ok){
+    playCatch();ccStreak++;ccScore+=10+ccStreak*2;
+    totalCorrect++;addCoins(1);checkUnlocks(0);
+    burst('⭐',window.innerWidth/2-16,window.innerHeight/2-50);
+    showBanner(ccStreak>1?`🔥 ${ccStreak} in a row! Caught it!`:'✅ Caught it! +coins');
+    if(ccStreak%3===0){ccLevel=Math.min(6,ccLevel+1);showBanner(`⬆️ Level ${ccLevel}! Faster now...`,2000);}
+  }else{
+    playMiss();ccStreak=0;ccLives--;
+    showBanner(`💔 That was a ${correct}! ${ccLives} lives left`);
+    if(ccLives<=0){ccEnd();return;}
+  }
+  updateCCStats();setTimeout(ccNextCreature,800);
+}
+function ccLoop(){
+  if(!ccRunning)return;
+  ccCtx.clearRect(0,0,ccCanvas.width,ccCanvas.height);
+  // sky gradient
+  const grad=ccCtx.createLinearGradient(0,0,0,ccCanvas.height);
+  grad.addColorStop(0,'#FFF0F8');grad.addColorStop(1,'#FFD6EC');
+  ccCtx.fillStyle=grad;ccCtx.fillRect(0,0,ccCanvas.width,ccCanvas.height);
+  // clouds
+  [[60,40],[180,25],[320,50],[480,30],[600,45]].forEach(([x,y])=>{
+    ccCtx.fillStyle='rgba(255,255,255,0.7)';
+    ccCtx.beginPath();ccCtx.ellipse(x,y,30,18,0,0,Math.PI*2);ccCtx.fill();
+    ccCtx.beginPath();ccCtx.ellipse(x+20,y+5,22,14,0,0,Math.PI*2);ccCtx.fill();
+  });
+  // ground
+  ccCtx.fillStyle='#FFB3D9';ccCtx.fillRect(0,ccCanvas.height-16,ccCanvas.width,16);
+  ccCtx.fillStyle='#FF6EB4';ccCtx.fillRect(0,ccCanvas.height-18,ccCanvas.width,4);
+  if(ccCreature&&!ccAnswered){
+    ccY+=ccSpeed;
+    if(ccY>=ccCanvas.height-68&&!ccAnswered){
+      ccAnswered=true;playMiss();ccStreak=0;ccLives--;
+      showBanner(`💔 ${ccCreature.name} got away! It was a ${ccCreature.correct}. ${ccLives} lives left`);
+      updateCCStats();
+      if(ccLives<=0){ccEnd();return;}else setTimeout(ccNextCreature,1200);
+    }
+    const x=ccCanvas.width/2;
+    // shadow
+    ccCtx.fillStyle='rgba(233,30,140,0.08)';
+    ccCtx.beginPath();const sw=28*(ccY/(ccCanvas.height-68));
+    ccCtx.ellipse(x,ccCanvas.height-20,sw,6,0,0,Math.PI*2);ccCtx.fill();
+    // creature
+    ccCtx.font=`${50+Math.sin(Date.now()*.005)*3}px serif`;
+    ccCtx.textAlign='center';ccCtx.textBaseline='middle';
+    ccCtx.fillText(ccCreature.emoji,x,ccY+20);
+    // name tag
+    ccCtx.fillStyle='#E91E8C';ccCtx.font='bold 13px Nunito,sans-serif';
+    ccCtx.fillText(ccCreature.name,x,ccY+50);
+  }
+  ccRAF=requestAnimationFrame(ccLoop);
+}
+function updateCCStats(){
+  document.getElementById('cc-score').textContent=ccScore;
+  document.getElementById('cc-streak').textContent=ccStreak+'🔥';
+  document.getElementById('cc-lives').textContent='❤️'.repeat(Math.max(0,ccLives));
+  document.getElementById('cc-level').textContent=ccLevel;
+}
+function ccEnd(){
+  ccRunning=false;cancelAnimationFrame(ccRAF);
+  document.getElementById('cc-opts').style.display='none';
+  document.getElementById('cc-q').parentElement.style.display='none';
+  const ov=document.getElementById('cc-over');ov.style.display='block';
+  const emoji=ccScore>=200?'🏆':ccScore>=100?'🌟':ccScore>=50?'😊':'😢';
+  const msg=ccScore>=200?`Score: ${ccScore} — you're a champion! 🌟`:ccScore>=100?`Score: ${ccScore} — brilliant catching! 💪`:`Score: ${ccScore} — try again to beat your score!`;
+  document.getElementById('cc-over-emoji').textContent=emoji;
+  document.getElementById('cc-over-title').textContent=ccScore>=100?'Amazing!':'Game Over!';
+  document.getElementById('cc-over-msg').textContent=msg;
+  if(ccScore>=100)confetti(50);
+  ccCtx.clearRect(0,0,ccCanvas.width,ccCanvas.height);
+}
+
+// ═══════════════════════════════════════════════════════════
+// GAME 2: CELL BUILDER
+// ═══════════════════════════════════════════════════════════
+let cbScore=0,cbLives=3,cbRound=1,cbRunning=false,cbRAF=null;
+let cbCellType='',cbTargetOrganelle=null,cbOrganelles=[];
+const cbCanvas=document.getElementById('cb-canvas');
+const cbCtx=cbCanvas.getContext('2d');
+
+function startCellBuilder(){
+  cbScore=0;cbLives=3;cbRound=1;cbRunning=true;
+  document.getElementById('cb-over').style.display='none';
+  updateCBStats();cbNextRound();
+  cbCanvas.onclick=cbClick;
+}
+function cbNextRound(){
+  cbCellType=Math.random()>.5?'plant':'animal';
+  const validOrganelles=CELL_ORGANELLES.filter(o=>cbCellType==='plant'?o.plant:o.animal);
+  cbTargetOrganelle=validOrganelles[Math.floor(Math.random()*validOrganelles.length)];
+  // place organelles randomly on canvas
+  cbOrganelles=CELL_ORGANELLES.map(o=>({
+    ...o,
+    x:60+Math.random()*(cbCanvas.width-120),
+    y:40+Math.random()*(cbCanvas.height-80),
+    r:28
+  }));
+  document.getElementById('cb-q').textContent=`${cbCellType==='plant'?'🌱 Plant':'🐾 Animal'} cell — tap the ${cbTargetOrganelle.name}! (${cbTargetOrganelle.desc})`;
+  cbDraw();
+}
+function cbDraw(){
+  cbCtx.clearRect(0,0,cbCanvas.width,cbCanvas.height);
+  // cell background
+  const grad=cbCtx.createRadialGradient(cbCanvas.width/2,cbCanvas.height/2,20,cbCanvas.width/2,cbCanvas.height/2,cbCanvas.width/2);
+  grad.addColorStop(0,cbCellType==='plant'?'#E8FFE8':'#FFE8FF');
+  grad.addColorStop(1,cbCellType==='plant'?'#C8F7DF':'#FFD6EC');
+  cbCtx.fillStyle=grad;cbCtx.fillRect(0,0,cbCanvas.width,cbCanvas.height);
+  // cell wall/membrane
+  cbCtx.strokeStyle=cbCellType==='plant'?'#3DD68C':'#FF6EB4';
+  cbCtx.lineWidth=cbCellType==='plant'?5:3;
+  cbCtx.setLineDash(cbCellType==='plant'?[]:[8,5]);
+  cbCtx.beginPath();
+  if(cbCellType==='plant'){cbCtx.rect(12,10,cbCanvas.width-24,cbCanvas.height-20);}
+  else{cbCtx.ellipse(cbCanvas.width/2,cbCanvas.height/2,cbCanvas.width/2-12,cbCanvas.height/2-10,0,0,Math.PI*2);}
+  cbCtx.stroke();cbCtx.setLineDash([]);
+  // organelles
+  cbOrganelles.forEach(o=>{
+    const isValid=cbCellType==='plant'?o.plant:o.animal;
+    cbCtx.globalAlpha=isValid?1:.3;
+    cbCtx.font=`${o.r*1.2}px serif`;
+    cbCtx.textAlign='center';cbCtx.textBaseline='middle';
+    cbCtx.fillText(o.emoji,o.x,o.y);
+    cbCtx.font='bold 10px Nunito,sans-serif';
+    cbCtx.fillStyle=isValid?'#3D1A4E':'#A06080';
+    cbCtx.fillText(o.name,o.x,o.y+o.r+8);
+    cbCtx.globalAlpha=1;
+  });
+}
+function cbClick(e){
+  if(!cbRunning)return;
+  const rect=cbCanvas.getBoundingClientRect();
+  const scaleX=cbCanvas.width/rect.width,scaleY=cbCanvas.height/rect.height;
+  const mx=(e.clientX-rect.left)*scaleX,my=(e.clientY-rect.top)*scaleY;
+  for(const o of cbOrganelles){
+    const dx=mx-o.x,dy=my-o.y;
+    if(Math.sqrt(dx*dx+dy*dy)<o.r+14){
+      if(o.name===cbTargetOrganelle.name){
+        playCatch();cbScore+=15;totalCorrect++;addCoins(2);checkUnlocks(0);
+        burst('✅',e.clientX,e.clientY,1.5);
+        showBanner(`✅ Correct! ${o.name} — ${o.desc} 🎉`);
+        cbRound++;
+        if(cbRound>12){cbWin();return;}
+        setTimeout(()=>{updateCBStats();cbNextRound();},900);
+      }else{
+        playMiss();cbLives--;
+        const isValid=cbCellType==='plant'?o.plant:o.animal;
+        showBanner(isValid?`💔 That was ${o.name}! Look for ${cbTargetOrganelle.name}.`:`💔 ${o.name} doesn't exist in a ${cbCellType} cell!`);
+        if(cbLives<=0){cbEnd();return;}
+        // flash wrong
+        cbCtx.fillStyle='rgba(255,77,109,.25)';cbCtx.beginPath();cbCtx.arc(o.x,o.y,o.r+10,0,Math.PI*2);cbCtx.fill();
+        setTimeout(()=>cbDraw(),500);
+      }
+      updateCBStats();return;
+    }
+  }
+}
+function updateCBStats(){
+  document.getElementById('cb-score').textContent=cbScore;
+  document.getElementById('cb-lives').textContent='❤️'.repeat(Math.max(0,cbLives));
+  document.getElementById('cb-round').textContent=cbRound;
+}
+function cbEnd(){
+  cbRunning=false;cbCanvas.onclick=null;
+  const ov=document.getElementById('cb-over');ov.style.display='block';
+  document.getElementById('cb-over-emoji').textContent=cbLives>0?'🌟':'😢';
+  document.getElementById('cb-over-title').textContent=cbLives>0?'Well done!':'Lives Out!';
+  document.getElementById('cb-over-msg').textContent=`Score: ${cbScore} — you built ${cbRound-1} cells correctly!`;
+}
+function cbWin(){cbLives=3;confetti(50);addCoins(10);showBanner('🏆 You built all 12 cells! +10 bonus coins! 🪙');cbEnd();}
+
+// ═══════════════════════════════════════════════════════════
+// GAME 3: KINGDOM BLITZ
+// ═══════════════════════════════════════════════════════════
+let blScore=0,blStreak=0,blQIdx=0,blOrder=[],blRunning=false;
+let blTimer=10,blTimerInterval=null,blAnswered=false;
+const BLITZ_TOTAL=15;
+
+function startBlitz(){
+  blScore=0;blStreak=0;blQIdx=0;blAnswered=false;blRunning=true;
+  blOrder=shuffle(QUIZ).slice(0,BLITZ_TOTAL);
+  document.getElementById('bl-over').style.display='none';
+  updateBlitzStats();blNextQ();
+}
+function blNextQ(){
+  if(blQIdx>=BLITZ_TOTAL){blEnd();return;}
+  const q=blOrder[blQIdx];
+  blAnswered=false;blTimer=10;
+  document.getElementById('bl-q').textContent=q.q;
+  const opts=document.getElementById('bl-opts');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');btn.className='blitz-opt';btn.textContent=o;
+    btn.onclick=()=>blAnswer(i,q.ans,btn);opts.appendChild(btn);
+  });
+  document.getElementById('bl-q-num').textContent=`${blQIdx+1}/${BLITZ_TOTAL}`;
+  updateBlitzTimer();
+  clearInterval(blTimerInterval);
+  blTimerInterval=setInterval(()=>{
+    if(!blRunning)return;
+    blTimer-=.1;updateBlitzTimer();
+    if(blTimer<=0){clearInterval(blTimerInterval);blTimeOut();}
+  },100);
+}
+function updateBlitzTimer(){
+  const pct=Math.max(0,(blTimer/10)*100);
+  const fill=document.getElementById('bl-timer-fill');
+  fill.style.width=pct+'%';
+  fill.style.background=pct>60?'var(--mint)':pct>30?'var(--yellow)':'var(--red)';
+  document.getElementById('bl-timer-label').textContent=Math.ceil(Math.max(0,blTimer))+'s';
+}
+function blAnswer(chosen,correct,btnEl){
+  if(blAnswered)return;blAnswered=true;clearInterval(blTimerInterval);
+  const ok=chosen===correct;
+  document.querySelectorAll('.blitz-opt').forEach((b,i)=>{
+    b.classList.add('locked');
+    if(i===correct)b.classList.add('correct');
+    else if(b===btnEl&&!ok)b.classList.add('wrong');
+  });
+  if(ok){
+    playBlitzRight();blStreak++;
+    const bonus=Math.ceil(blTimer);blScore+=10+bonus+(blStreak>=3?5:0);
+    totalCorrect++;addCoins(1);checkUnlocks(0);
+    showBanner(`✅ +${10+bonus}pts! (speed bonus: +${bonus}) ${blStreak>=3?'🔥 STREAK!':''}`);
+  }else{
+    playBlitzWrong();blStreak=0;
+    showBanner('❌ Wrong! No points this round.');
+  }
+  updateBlitzStats();
+  blQIdx++;
+  setTimeout(blNextQ,700);
+}
+function blTimeOut(){
+  if(blAnswered)return;blAnswered=true;
+  playMiss();blStreak=0;
+  document.querySelectorAll('.blitz-opt').forEach((b,i)=>{
+    b.classList.add('locked');
+    if(i===blOrder[blQIdx].ans)b.classList.add('correct');
+  });
+  showBanner('⏱️ Time\'s up!');updateBlitzStats();
+  blQIdx++;setTimeout(blNextQ,800);
+}
+function updateBlitzStats(){
+  document.getElementById('bl-score').textContent=blScore;
+  document.getElementById('bl-streak').textContent=blStreak+'🔥';
+}
+function blEnd(){
+  blRunning=false;clearInterval(blTimerInterval);
+  document.getElementById('bl-over').style.display='block';
+  const pct=Math.round((blScore/150)*100);
+  const emoji=blScore>=120?'⚡🏆':blScore>=80?'⚡🌟':blScore>=40?'⚡😊':'⚡😅';
+  let title=blScore>=100?'Blitz Champion!':blScore>=60?'Great Speed!':'Keep Practising!';
+  let msg=`Score: ${blScore}/150. ${blScore>=100?'You were lightning fast! ⚡':'Try to answer faster for speed bonuses! ⏱️'}`;
+  document.getElementById('bl-over-emoji').textContent=emoji;
+  document.getElementById('bl-over-title').textContent=title;
+  document.getElementById('bl-over-msg').textContent=msg;
+  if(blScore>=80)confetti(50);
+  if(blScore>=100)addCoins(5);
+}
+
+// ═══════════════════════════════════════════════════════════
+// AVATAR SHOP
+// ═══════════════════════════════════════════════════════════
+const BG_COLORS={bg0:'#FFF0F8',bg1:'#1A0A2E',bg2:null,bg3:'#FFF0F8',bg4:'#0A1A2E',bg5:'#050510'};
+const BG_STARS={bg1:true,bg4:false,bg5:true};
+
+function buildShop(){
+  const panel=document.getElementById('shop-panel');panel.innerHTML='';
+  SHOP_CATS.forEach(cat=>{
+    const div=document.createElement('div');div.className='shop-cat';
+    div.innerHTML=`<h3>${cat.label}</h3><div class="shop-items" id="si-${cat.id}"></div>`;
+    panel.appendChild(div);
+    const wrap=div.querySelector('.shop-items');
+    cat.items.forEach(item=>{
+      const isOwned=avatarOwned[cat.id]===item.id||item.free;
+      const isEquipped=avatarEquipped[cat.id]===item.id;
+      const canAfford=coins>=item.price;
+      const el=document.createElement('div');
+      el.className='shop-item'+(isEquipped?' active-item':isOwned?' owned':'');
+      el.innerHTML=`<span class="si-emoji">${item.emoji}</span><span class="si-name">${item.name}</span><span class="si-price ${isEquipped?'equipped':item.free?'free':''}">${isEquipped?'Equipped ✓':isOwned?'Equip ✨':item.price===0?'Free!':'🪙'+item.price}</span>`;
+      el.onclick=()=>shopAction(cat.id,item,isOwned||item.free,canAfford);
+      wrap.appendChild(el);
+    });
+  });
+}
+function shopAction(catId,item,owned,canAfford){
+  if(avatarEquipped[catId]===item.id)return;
+  if(!owned){
+    if(!canAfford){showBanner(`💸 Need ${item.price-coins} more coins! Keep answering questions! 🎯`);return;}
+    coins-=item.price;updateCoinDisplay();
+    avatarOwned[catId]=item.id;
+    playCoin();burst('🪙',window.innerWidth/2,window.innerHeight/2);
+  }
+  avatarEquipped[catId]=item.id;
+  playFlip();drawAvatar();buildShop();
+  showBanner('✨ Looking fabulous! 💖');
+}
+
+function drawAvatar(){
+  const canvas=document.getElementById('avatar-canvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const bg=avatarEquipped.bg,sk=avatarEquipped.skin,hr=avatarEquipped.hair;
+  const ot=avatarEquipped.outfit,ac=avatarEquipped.acc,pt=avatarEquipped.pet;
+
+  // Background
+  const bgDef=SHOP_CATS[0].items.find(i=>i.id===bg);
+  if(bg==='bg2'){
+    const rg=['#FF6EB4','#FFAA00','#FFD600','#3DD68C','#4488FF','#C855F0'];
+    rg.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(0,i*(H/rg.length),W,H/rg.length+1)});
+  }else if(bg==='bg3'){
+    ctx.fillStyle='#FFF0F8';ctx.fillRect(0,0,W,H);
+    ['🌸','🌺','🌷','✿','🌼'].forEach((f,i)=>{
+      ctx.font='20px serif';ctx.textAlign='center';
+      ctx.fillText(f,(i%3)*50+25,Math.floor(i/3)*50+25);
+    });
+  }else{
+    ctx.fillStyle=BG_COLORS[bg]||'#FFF0F8';ctx.fillRect(0,0,W,H);
+    if(BG_STARS[bg]){
+      for(let i=0;i<30;i++){
+        ctx.fillStyle=`rgba(255,255,255,${.4+Math.random()*.6})`;
+        ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,Math.random()*1.5+.5,0,Math.PI*2);ctx.fill();
+      }
+    }
+    if(bg==='bg4'){ctx.fillStyle='rgba(100,200,255,.1)';ctx.font='18px serif';ctx.textAlign='center';ctx.fillText('🔬',110,30);ctx.fillText('⚗️',30,80);ctx.fillText('🧬',20,160);}
+  }
+
+  // Skin tones
+  const skinColors={sk0:'#FFCBA4',sk1:'#D4956A',sk2:'#A0633C',sk3:'#4A2915'};
+  const skinC=skinColors[sk]||'#FFCBA4';
+
+  // Body / outfit
+  const outfitEmojis={o0:'🥼',o1:'👑',o2:'👩‍🚀',o3:'🦋',o4:'🧙‍♀️',o5:'🦸‍♀️'};
+  const outfitColors={o0:'#EEEEFF',o1:'#FFD700',o2:'#CCDDEE',o3:'#FFB3D9',o4:'#2D0044',o5:'#FF3366'};
+  ctx.fillStyle=outfitColors[ot]||'#EEEEFF';
+  // torso
+  ctx.beginPath();ctx.roundRect(W/2-30,H/2+10,60,55,10);ctx.fill();
+  // arms
+  ctx.fillStyle=skinC;
+  ctx.beginPath();ctx.roundRect(W/2-50,H/2+14,22,40,8);ctx.fill();
+  ctx.beginPath();ctx.roundRect(W/2+28,H/2+14,22,40,8);ctx.fill();
+  // outfit emoji overlay
+  ctx.font='28px serif';ctx.textAlign='center';
+  ctx.fillText(outfitEmojis[ot]||'🥼',W/2,H/2+45);
+
+  // Neck
+  ctx.fillStyle=skinC;ctx.beginPath();ctx.roundRect(W/2-10,H/2-5,20,20,4);ctx.fill();
+
+  // Face
+  ctx.fillStyle=skinC;ctx.beginPath();ctx.ellipse(W/2,H/2-28,30,34,0,0,Math.PI*2);ctx.fill();
+  // eyes
+  ctx.fillStyle='#3D1A4E';
+  ctx.beginPath();ctx.ellipse(W/2-11,H/2-28,5,6,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(W/2+11,H/2-28,5,6,0,0,Math.PI*2);ctx.fill();
+  // eye shine
+  ctx.fillStyle='white';
+  ctx.beginPath();ctx.ellipse(W/2-9,H/2-31,2,2,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(W/2+13,H/2-31,2,2,0,0,Math.PI*2);ctx.fill();
+  // smile
+  ctx.strokeStyle='#3D1A4E';ctx.lineWidth=2;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(W/2,H/2-22,12,0.2,Math.PI-0.2);ctx.stroke();
+  // rosy cheeks
+  ctx.fillStyle='rgba(255,110,180,.25)';
+  ctx.beginPath();ctx.ellipse(W/2-20,H/2-20,9,6,-.2,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(W/2+20,H/2-20,9,6,.2,0,Math.PI*2);ctx.fill();
+
+  // Hair
+  const hairColors={h0:'#6B3A2A',h1:'#F4C430',h2:'#FF6EB4',h3:'#9B59B6',h4:null,h5:'#C0C0C0'};
+  if(hr==='h4'){
+    // rainbow hair
+    const rc=['#FF6EB4','#FFAA00','#FFD600','#3DD68C','#4488FF','#C855F0'];
+    rc.forEach((c,i)=>{
+      ctx.fillStyle=c;
+      ctx.beginPath();ctx.ellipse(W/2+(i-2.5)*10,H/2-60,6,30,0,0,Math.PI*2);ctx.fill();
+    });
+  }else{
+    ctx.fillStyle=hairColors[hr]||'#6B3A2A';
+    // top
+    ctx.beginPath();ctx.ellipse(W/2,H/2-52,32,22,0,Math.PI,Math.PI*2);ctx.fill();
+    // sides
+    ctx.beginPath();ctx.ellipse(W/2-28,H/2-36,9,22,-.2,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(W/2+28,H/2-36,9,22,.2,0,Math.PI*2);ctx.fill();
+  }
+
+  // Accessory
+  const accEmojis={ac0:'',ac1:'🤓',ac2:'👑',ac3:'💐',ac4:'⭐',ac5:'🪄'};
+  const accE=accEmojis[ac];
+  if(accE){
+    ctx.font=ac==='ac1'?'20px serif':'22px serif';ctx.textAlign='center';
+    if(ac==='ac1')ctx.fillText(accE,W/2,H/2-18);
+    else if(ac==='ac2')ctx.fillText(accE,W/2,H/2-75);
+    else if(ac==='ac3')ctx.fillText(accE,W/2-2,H/2-70);
+    else if(ac==='ac4'){ctx.fillText('⭐',W/2-38,H/2-55);ctx.fillText('⭐',W/2+38,H/2-55);}
+    else ctx.fillText(accE,W/2+44,H/2+30);
+  }
+
+  // Pet
+  const petEmojis={p0:'',p1:'🐱',p2:'🐰',p3:'🐉',p4:'🦄',p5:'🐸'};
+  const petE=petEmojis[pt];
+  if(petE){ctx.font='26px serif';ctx.textAlign='center';ctx.fillText(petE,W/2+52,H/2+65);}
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+buildFilterButtons();renderFC();buildUnlockGrid();drawAvatar();
+</script>
+</body>
+</html>
